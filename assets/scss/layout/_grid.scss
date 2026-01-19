@@ -1,0 +1,11 @@
+@use '../abstracts/mixins';
+
+// Sistema de grillas
+.grid {
+  @include mixins.flex-layout;
+  flex-wrap: wrap;
+  &-item {
+    flex: 1;
+    min-width: 300px;
+  }
+}

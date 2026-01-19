@@ -1,0 +1,33 @@
+@mixin flex-layout ($justification: center, $alignment: center, $gap: 8px) {
+    display: flex;
+    justify-content: $justification;
+    align-items: $alignment;
+    gap: $gap;
+}
+
+// Media Queries
+@mixin respond-to($breakpoint) {
+  @if $breakpoint == 'sm' {
+    @media (max-width: 576px) {
+      @content;
+    }
+  } @else if $breakpoint == 'md' {
+    @media (max-width: 768px) {
+      @content;
+    }
+  } @else if $breakpoint == 'lg' {
+    @media (min-width: 992px) {
+      @content;
+    }
+  }
+}
+
+@mixin responsive-font-size($size){
+  font-size: $size;
+  @include respond-to(md) {
+    font-size: $size * 1.2;
+  }
+  @include respond-to(lg) {
+    font-size: $size * 2.2;
+  }
+}

@@ -1,0 +1,20 @@
+@use '../abstracts/variables';
+@use '../abstracts/mixins';
+
+.nav {
+    height: variables.$spacing-xl;
+
+    @include mixins.flex-layout();
+
+  &__list {
+    list-style: none;
+
+    @include mixins.flex-layout(center, center, 24px);
+
+    @include mixins.respond-to(md) {
+      display: flex;
+      flex-direction: row-reverse;
+    }
+  
+  }
+}
